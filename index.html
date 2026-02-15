@@ -9,19 +9,18 @@
         body { margin: 0; background: var(--bg); color: white; font-family: 'Segoe UI', sans-serif; overflow: hidden; display: flex; justify-content: center; align-items: center; height: 100vh; }
         
         .game-container { position: relative; width: 100vw; height: 100vh; background: #000; }
-        #webcam { display: none; }
+        #webcam { position: absolute; opacity: 0; pointer-events: none; }
         #output_canvas { width: 100%; height: 100%; object-fit: cover; }
         
-        /* UI Elements */
-        .hud { position: absolute; top: 20px; right: 20px; background: rgba(0,0,0,0.7); padding: 15px; border-radius: 10px; border-left: 4px solid var(--accent); pointer-events: none; }
+        .hud { position: absolute; top: 20px; right: 20px; background: rgba(0,0,0,0.8); padding: 15px; border-radius: 10px; border-left: 4px solid var(--accent); pointer-events: none; z-index: 10; }
         .hud h3 { margin: 0 0 10px 0; color: var(--accent); font-size: 0.9rem; }
         .hud p { margin: 5px 0; font-size: 0.8rem; color: #ccc; }
 
-        #hunger-wrapper { position: absolute; bottom: 40px; left: 50%; transform: translateX(-50%); width: 250px; }
+        #hunger-wrapper { position: absolute; bottom: 40px; left: 50%; transform: translateX(-50%); width: 250px; z-index: 10; }
         #hunger-bar-bg { width: 100%; height: 12px; background: #333; border-radius: 10px; border: 1px solid #555; overflow: hidden; }
         #hunger-fill { height: 100%; width: 100%; background: #adff2f; transition: width 0.3s; }
         
-        #status { position: absolute; top: 20px; left: 50%; transform: translateX(-50%); font-weight: bold; font-size: 1.2rem; text-shadow: 2px 2px 4px #000; }
+        #status { position: absolute; top: 20px; left: 50%; transform: translateX(-50%); font-weight: bold; font-size: 1.2rem; text-shadow: 2px 2px 4px #000; z-index: 10; }
         
         #start-screen { position: absolute; inset: 0; background: var(--bg); z-index: 100; display: flex; flex-direction: column; justify-content: center; align-items: center; }
         button { background: var(--accent); color: white; border: none; padding: 15px 40px; border-radius: 8px; cursor: pointer; font-weight: bold; font-size: 1.1rem; }
@@ -31,31 +30,31 @@
 
     <div id="start-screen">
         <h1 style="color: var(--accent); letter-spacing: 3px;">AI GESTURE PET</h1>
-        <button onclick="initGame()">START SIMULATOR</button>
+        <button id="start-btn">START SIMULATOR</button>
     </div>
 
     <div class="game-container">
         <video id="webcam" autoplay playsinline></video>
         <canvas id="output_canvas"></canvas>
         
-        <div id="status">Hold 1 Finger (Dog) | 2 Fingers (Cat)</div>
+        <div id="status">Wait for Camera...</div>
         
         <div id="hunger-wrapper">
-            <div style="font-size: 0.7rem; margin-bottom: 4px;">PET HUNGER</div>
+            <div style="font-size: 0.7rem; margin-bottom: 4px; text-align: center;">PET HUNGER</div>
             <div id="hunger-bar-bg"><div id="hunger-fill"></div></div>
         </div>
 
         <div class="hud">
             <h3>COMMANDS</h3>
+            <p>☝️ 1 Finger = Dog</p>
+            <p>✌️ 2 Fingers = Cat</p>
             <p>🤏 Pinch = Feed Treat</p>
             <p>✊ Fist = Sit</p>
-            <p>✋ Palm = Stay</p>
-            <p>🌙 Dark = Sleep</p>
         </div>
     </div>
 
-    <script src="https://cdn.jsdelivr.net/npm/@mediapipe/hands/hands.js"></script>
-    <script src="https://cdn.jsdelivr.net/npm/@mediapipe/camera_utils/camera_utils.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@mediapipe/hands@0.4.1646424915/hands.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@mediapipe/camera_utils@0.4.1646424339/camera_utils.js"></script>
     <script src="script.js"></script>
 </body>
 </html>
